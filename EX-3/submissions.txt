@@ -1,0 +1,70 @@
+EXERCISE 1 - Analyze
+
+Q1. Error message and cause 
+Error message-> TypeError: res.endd is not a function
+line that cause the code Error: return res.endd();
+res.endd() is a typo. The correct method is: res.end();
+
+Q2. purpose of res.write vs res.end
+->res.write()
+    - send data to the client in chucks
+    - can be called multiple times
+    - does not does the response
+-> res.end()
+    - signals that the response in complete
+    - ends the http response
+    - optionally send final data
+res.write() builds the response,while res.end() does finalize it.
+
+Q3. if res.end() is not called:
+    - the client must be keep waiting, browser might be keep loading
+    - connection is never end and server might eventually time out and leak resource.
+
+Q4. we use http.createServer() because:
+    - it creates an http server instance and hadles incoming requests and responses
+    - allow low-level control of routing and response handling
+
+Q5. the ways to make the server more resilient:
+    - Fix syntax errors 
+    - Use try/catch for error handling
+    - Add logging (console.log(req.url))
+    - Validate routes and inputs
+    - Use helper functions for responses
+    - Use frameworks (Express) to reduce manual errors
+
+EXERCISE 2 - MANIPULATE
+1. the server return nothing it just return a 404 response.
+2. we check both the req.url and req.method because:
+    - Same URL can support multiple methods (GET, POST, DELETE)
+    - Ensures correct action is performed based on request type
+3. i set  MIME type: content-type': 'text/html' 
+4. the routing logic might become harder to manage as route grow couse:
+    - Too many if/switch cases
+    - Hard to maintain and debug
+    - Repeated code
+    - No modular structure
+5. the benefits might a frameworks offer to are:
+    - Built-in routing system
+    - Cleaner code structure
+    - Middleware support
+    - Better scalability
+    - Easier error handling
+ 
+EXERCISE 3 - CREATE 
+1. We listen for data and end events when handling POST, because POST data arrives in chucks. We must collect all chunks before processing.
+2. If we didn't buffer the body correctly:
+    - Data will be incomplete
+    - Parsing will fail
+    - Form values maybe corrupted
+3. The default browser form POST format is: application/x-www-form-urlencoded
+4. We use fs.appendFile instead of fs.writeFile, because:
+    - prevents overwriting existing data
+    - safely adds new entries to file 
+    - suitable for logs/submission
+5. To improved or made more secure
+    - Validate input (length, format)
+    - Sanitize data (avoid injection)
+    - Use JSON storage instead of plain text
+    - Add authentication if needed
+    - Use database instead of file system for scalability
+
